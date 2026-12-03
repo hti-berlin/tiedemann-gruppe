@@ -143,3 +143,26 @@
   }, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
   Array.prototype.forEach.call(items, function(el){ io.observe(el); });
 })();
+
+/* ----- Besucherstatistik: Matomo auf eigenem Server, ohne Cookies ----- */
+var _paq = window._paq = window._paq || [];
+_paq.push(['disableCookies']);
+_paq.push(['setDoNotTrack', true]);
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+(function(){
+  var u = '/stats/';
+  _paq.push(['setTrackerUrl', u + 'matomo.php']);
+  _paq.push(['setSiteId', '1']);
+  var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+  g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+  /* Klicks auf Telefon und E-Mail als anonyme Ereignisse */
+  d.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var kat = h.indexOf('mailto:bewerbung@') === 0 ? 'Bewerbung' : 'Kontakt';
+    var art = h.indexOf('tel:') === 0 ? 'Telefon-Klick' : 'E-Mail-Klick';
+    _paq.push(['trackEvent', kat, art, location.pathname]);
+  });
+})();
